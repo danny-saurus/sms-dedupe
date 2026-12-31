@@ -11,7 +11,7 @@ Then open http://127.0.0.1:8000/docs and POST to /sms.
 
 ## How it prevents double replies
 
-WRITE YOUR OWN 3-4 SENTENCES HERE
+Each incoming SMS carries a unique message_id from the provider. Now,we store every message in a table where message_id is the PRIMARY KEY, so that the database on its own refuses to save the same ID twice. The service inserts the message first and only sends a reply if the insert succeeds. If the insert fails with an IntegrityError, it returns "duplicate" without replying. Because the check and the insert are one database operation, two identical requests arriving at the same time can't both get through.
 
 ## Notes
 
