@@ -6,6 +6,7 @@ A small FastAPI service that receives incoming SMS webhooks and never replies to
 
     pip install -r requirements.txt
     uvicorn main:app --reload
+    python race_test.py
 
 Then open http://127.0.0.1:8000/docs and POST to /sms.
 
