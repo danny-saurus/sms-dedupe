@@ -1,0 +1,81 @@
+{
+  "name": "Call Starter",
+  "nodes": [
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.retellai.com/v2/create-phone-call",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer REDACTED_RETELL_API_KEY"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "={\n  \"agent_id\": \"REDACTED_AGENT_ID\",\n  \"from_number\": \"REDACTED_FROM_NUMBER\",\n  \"to_number\": \"{{ $json.phone }}\",\n  \"end_call_webhook_url\": \"http://localhost:5678/webhook-test/REDACTED_WEBHOOK_ID\",\n  \"retell_llm_dynamic_variables\": {\n    \"lead_name\": \"{{ $json.name }}\"\n  }\n}",
+        "bodyParameters": {
+          "parameters": [
+            {}
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -160,
+        -432
+      ],
+      "id": "3dcc8e40-07ae-4cff-bb31-f556196b281c",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -384,
+        -432
+      ],
+      "id": "59373991-8500-45b9-a431-516d0fde63c5",
+      "name": "When Executed by Another Workflow"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "HTTP Request": {
+      "main": [
+        []
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "ed07396f-661a-49f9-bb20-02153acd1668",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "REDACTED_INSTANCE_ID"
+  },
+  "nodeGroups": [],
+  "id": "s6gydj6Ss0U2rbSH",
+  "tags": []
+}
